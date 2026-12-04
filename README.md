@@ -12,6 +12,7 @@ Simulador: cuánto vas a pagar de patente y de ABL en 2027, con la ley que aprob
   - Ningún auto paga más que en 2026, y los de 20 años o más quedan exentos: [Mensaje del Presupuesto 2027](https://static.buenosaires.gob.ar/sites/default/files/2026-10/Proyecto_Mensaje_2027.pdf), págs. 60-61.
 - **Valor del auto:** tabla de valuación del DNRPA de octubre 2026. Si el modelo no está, la guía de usados de la CCA de diciembre 2026. La boleta real usa la valuación de AGIP, que todavía no se publicó: el resultado es una estimación.
 - **ABL:** se actualiza por inflación (más 1% por mes si la valuación fiscal pasa de $41,14 millones) y tiene un 5,5% de descuento si el titular está identificado. Estos datos salen de la prensa: el texto de la ley todavía no está en el Boletín Oficial.
+- Híbridos: no pagan los dos primeros años y después pagan 40%, 60% y 80% (si valen menos de $91,15 millones). Eléctricos: no pagan.
 - No incluye pick-ups, camiones ni utilitarios: pagan con otra alícuota.
 
 Hecho por [@santimaestri](https://x.com/santimaestri).

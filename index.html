@@ -81,6 +81,7 @@ select,input[type=text],input[type=number]{width:100%;font:16px Barlow,sans-seri
       <input id="actual" type="text" inputmode="numeric" placeholder="Ej.: 110.900">
       <p class="hint">En 2027 ningún auto puede pagar más que en 2026.</p>
       <label class="chk"><input type="checkbox" id="elec"> Es eléctrico</label>
+      <label class="chk"><input type="checkbox" id="hib"> Es híbrido</label>
     </div>
     <div class="res">
       <div class="plates">
@@ -143,11 +144,13 @@ function fillAnio(sel){const v=((D[$('marca').value]||{})[$('modelo').value]||{}
 function setVal(){const v=(((D[$('marca').value]||{})[$('modelo').value]||{})[$('version').value]||{})[$('anio').value];$('val').value=v?v.toLocaleString('es-AR'):'';$('valsrc').textContent=($('version').value.endsWith('(guía CCA)')?'Guía CCA de usados, diciembre 2026: el DNRPA no tiene este modelo.':'Tabla de valuación del DNRPA, octubre 2026.')+' Si sabés la valuación de AGIP, escribila. Las pick-ups no están: pagan otra alícuota.';calc()}
 function calc(){
   const V=num($('val').value),anio=$('anio').value,y=anio==='0km'?2026:Number(anio);
-  const act=num($('actual').value),elec=$('elec').checked;
+  const act=num($('actual').value),elec=$('elec').checked,hib=$('hib').checked;
+  const pagaHib=(anioCalc,tope)=>{if(!hib||!y)return 1;const n=anioCalc-y+1;if(V>=tope)return n<=1?0:1;return n<=2?0:n===3?.4:n===4?.6:n===5?.8:1};
   let a26=anual(V,T26,MIN26)/6,a27=anual(V,T27,MIN27)/6,why='';
   const exento27=y&&y<=2006, exento26=y&&y<=2001;
   if(exento26)a26=0;
   if(elec){a26=0;a27=0;why='Los eléctricos no pagan patente.'}
+  else if(hib){a26*=pagaHib(2026,60760000);a27*=pagaHib(2027,91150000);why='Híbrido: no paga los dos primeros años y después paga 40%, 60% y 80% (si vale menos de $91,15 millones). Confirmalo con AGIP.'}
   else if(exento27){a27=0;why='Con 20 años o más, deja de pagar en 2027.'}
   else if(y===2007)why='Cumple 20 años: puede quedar exento. Confirmalo con AGIP.';
   if(act&&!elec&&!exento27){a26=act;if(a27>act){a27=act;why='Tu boleta 2027 queda igual: la ley no deja que suba.'}}
@@ -167,7 +170,7 @@ function abl(){
 }
 ['marca'].forEach(id=>$(id).addEventListener('change',()=>fillModelo()));
 $('modelo').addEventListener('change',()=>fillVersion());$('version').addEventListener('change',()=>fillAnio());$('anio').addEventListener('change',setVal);
-['val','actual'].forEach(id=>$(id).addEventListener('input',calc));$('elec').addEventListener('change',calc);
+['val','actual'].forEach(id=>$(id).addEventListener('input',calc));$('elec').addEventListener('change',calc);$('hib').addEventListener('change',calc);
 ['ablnow','inf'].forEach(id=>$(id).addEventListener('input',abl));['vf','tit'].forEach(id=>$(id).addEventListener('change',abl));
 abl();calc();
 fetch('autos.json').then(r=>r.json()).then(j=>{D=j;opts($('marca'),Object.keys(D),'FIAT');fillModelo('CRONOS');const vs=Object.keys(D.FIAT.CRONOS).find(v=>D.FIAT.CRONOS[v]['2020']);fillVersion(vs);fillAnio('2020')}).catch(()=>{$('valsrc').textContent='No cargó la lista de autos. Escribí el valor a mano.'});
