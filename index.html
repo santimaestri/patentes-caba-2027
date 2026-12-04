@@ -136,7 +136,7 @@ const num=s=>Number(String(s).replace(/[^\d]/g,''))||0;
 const tramo=(V,T)=>{let i=0;T.forEach((t,k)=>{if(V>t[0])i=k});return i};
 const anual=(V,T,min)=>{if(V<=0)return 0;const t=T[tramo(V,T)];return Math.max(min,t[1]+(V-t[0])*t[2])};
 let D={};
-const opts=(el,arr,sel)=>{el.innerHTML=arr.map(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;if(v===sel)o.selected=true;return o.outerHTML}).join('')};
+const opts=(el,arr,sel)=>{el.innerHTML=arr.map(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;return o.outerHTML}).join('');if(sel!=null&&arr.includes(sel))el.value=sel};
 function fillModelo(sel){opts($('modelo'),Object.keys(D[$('marca').value]||{}),sel);fillVersion()}
 function fillVersion(sel){opts($('version'),Object.keys((D[$('marca').value]||{})[$('modelo').value]||{}),sel);fillAnio()}
 function fillAnio(sel){const v=((D[$('marca').value]||{})[$('modelo').value]||{})[$('version').value]||{};opts($('anio'),Object.keys(v).sort((a,b)=>(b==='0km')-(a==='0km')||b.localeCompare(a)),sel);setVal()}
