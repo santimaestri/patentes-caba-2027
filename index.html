@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Cuánto vas a pagar de patente y ABL en la Ciudad de Buenos Aires en 2027, con la escala de la ley aprobada el 3/12/2026.">
+<title>Patentes y ABL 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: herramienta de plata para vecinos porteños
+   IDEA la chapa patente Mercosur: banda azul, letras negras sobre blanco
+   PICTURE dos chapas, boleta 2026 contra 2027, y la escala de 8 tramos con tu auto marcado
+   COLOUR blanco, tinta casi negra, azul Mercosur, verde de ahorro, amarillo Ciudad de acento
+   TYPE Barlow Condensed (chapa) + Barlow
+   LAYOUT laptop: controles a la izquierda, chapas y escala a la derecha; teléfono: título, chapas, controles */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#11141b,#eef1f7);--mute:light-dark(#5a6070,#a3abbd);--line:light-dark(#dfe3ea,#2a3245);--panel:light-dark(#f4f6fa,#161d2e);--blue:light-dark(#1f3d8f,#4f74d9);--plate:light-dark(#ffffff,#f4f6fa);--plateink:#11141b;--green:light-dark(#0a7a43,#3fcf86);--yellow:#fdd306}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,4.6vw,50px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0 0 8px}
+h2{font:700 28px/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.maq{display:inline-block;background:var(--yellow);color:#11141b;font-weight:700;font-size:13px;padding:2px 8px;border-radius:4px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+label{display:block;font-weight:500;font-size:14px;margin:12px 0 4px}
+select,input[type=text],input[type=number]{width:100%;font:16px Barlow,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:15px}
+.chk input{width:20px;height:20px}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+.plates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.plate{background:var(--plate);color:var(--plateink);border:3px solid #11141b;border-radius:12px;overflow:hidden;box-shadow:0 2px 0 #11141b}
+.plate .top{background:var(--blue);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:6px 12px;font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.04em}
+.plate .num{font:700 clamp(34px,5.4vw,58px)/1 "Barlow Condensed",sans-serif;text-align:center;padding:18px 8px 6px;white-space:nowrap}
+.plate .sub{text-align:center;font-size:14px;padding:0 8px 14px;color:#454b58}
+.plate.nuevo{border-color:var(--green);box-shadow:0 2px 0 var(--green)}
+.delta{margin:16px 0 4px;font:700 clamp(24px,3.2vw,34px)/1.1 "Barlow Condensed",sans-serif;color:var(--green)}
+.delta.igual{color:var(--ink)}
+.why{color:var(--mute);font-size:15px;margin:0 0 18px}
+.scale{margin-top:8px}
+.scale h3{font:700 18px "Barlow Condensed",sans-serif;margin:0 0 8px}
+.tr{display:grid;grid-template-columns:3.6em minmax(0,1fr) 4.6em;gap:8px;align-items:center;font-size:14px;padding:5px 0;border-bottom:1px solid var(--line)}
+.tr .r{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tr .a{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr.hd{color:var(--mute);font-size:13px}
+.tr.on{background:color-mix(in srgb,var(--yellow) 35%,transparent);font-weight:700}
+.tr .old{color:var(--mute);text-decoration:line-through}
+.abl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start;border-top:1px solid var(--line)}
+.big{font:700 clamp(30px,4vw,44px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:14px;margin:8px 0 14px}
+.kv div{border-left:4px solid var(--blue);padding:2px 0 2px 10px}
+.kv span{display:block;font-size:14px;color:var(--mute)}
+.src{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.src a{color:var(--blue)}
+@media(max-width:760px){.grid,.abl{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+@media(max-width:420px){.plates{gap:10px}.plate .sub{font-size:13px}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+  <h1>¿Cuánto vas a pagar de patente y ABL en 2027?</h1>
+  <p class="lead">La Legislatura porteña aprobó el 3/12 la baja de Patentes. Elegí tu auto y comparalo con la escala de 2026.</p>
+  <div class="grid">
+    <div class="panel" id="form">
+      <label for="marca">Marca</label><select id="marca"></select>
+      <label for="modelo">Modelo</label><select id="modelo"></select>
+      <label for="version">Versión</label><select id="version"></select>
+      <div class="row2">
+        <div><label for="anio">Año</label><select id="anio"></select></div>
+        <div><label for="val">Valor de referencia</label><input id="val" type="text" inputmode="numeric"></div>
+      </div>
+      <p class="hint" id="valsrc">Tabla de valuación del DNRPA, octubre 2026. Si sabés la valuación de AGIP, escribila.</p>
+      <label for="actual">Tu boleta actual (opcional)</label>
+      <input id="actual" type="text" inputmode="numeric" placeholder="Ej.: 110.900">
+      <p class="hint">En 2027 ningún auto puede pagar más que en 2026.</p>
+      <label class="chk"><input type="checkbox" id="elec"> Es eléctrico</label>
+    </div>
+    <div class="res">
+      <div class="plates">
+        <div class="plate"><div class="top"><span>BOLETA 2026</span><span>CABA</span></div><div class="num" id="p26">—</div><div class="sub">por bimestre · escala 2026</div></div>
+        <div class="plate nuevo"><div class="top"><span>BOLETA 2027</span><span>CABA</span></div><div class="num" id="p27">—</div><div class="sub">por bimestre · escala 2027</div></div>
+      </div>
+      <p class="delta" id="delta"></p>
+      <p class="why" id="why"></p>
+      <div class="scale">
+        <h3>Los 8 tramos de 2027</h3>
+        <div class="tr hd"><span>Tramo</span><span>Valuación</span><span class="a">Alícuota</span></div>
+        <div id="tramos"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap abl">
+  <div class="panel">
+    <h2>ABL</h2>
+    <label for="ablnow">Tu boleta de ABL de diciembre 2026</label>
+    <input id="ablnow" type="text" inputmode="numeric" value="60.000">
+    <p class="hint">El valor de arriba es un ejemplo. Escribí el tuyo.</p>
+    <label for="vf">Valuación fiscal del inmueble</label>
+    <select id="vf"><option value="0">Hasta $41,14 millones (68% de las partidas)</option><option value="1">Más de $41,14 millones</option></select>
+    <label for="inf">Inflación por mes que suponés (%)</label>
+    <input id="inf" type="number" step="0.1" min="0" max="10" value="2">
+    <label class="chk"><input type="checkbox" id="tit" checked> El titular está identificado (persona física)</label>
+  </div>
+  <div>
+    <div class="kv">
+      <div><b class="big" id="aEne">—</b><span>Enero 2027, aprox.</span></div>
+      <div><b class="big" id="aDic">—</b><span>Diciembre 2027, aprox.</span></div>
+    </div>
+    <p class="why" id="awhy"></p>
+    <p class="hint">ABL: se actualiza por inflación. Si la valuación pasa de $41,14 millones, suma 1% por mes. Si el titular está identificado, tiene 5,5% de descuento. Estos datos salen de la prensa: el texto de la ley todavía no está en el Boletín Oficial.</p>
+  </div>
+</div></section>
+
+<section class="band src"><div class="wrap">
+  Fuentes: escala 2026, <a href="https://documentosboletinoficial.buenosaires.gob.ar/publico/PL-LEY-LCABA-LCBA-6927-25-ANX.pdf">Ley 6927, art. 50</a>. Escala 2027, <a href="https://buenosaires.gob.ar/gcaba_historico/noticias/en-2027-la-ciudad-hara-una-historica-baja-de-patentes-y-la-mayor-inversion">tabla del Gobierno porteño</a>. Tope de 0% y exención a los 20 años, <a href="https://static.buenosaires.gob.ar/sites/default/files/2026-10/Proyecto_Mensaje_2027.pdf">Mensaje del Presupuesto 2027</a>. Valor de cada auto: tabla de valuación del DNRPA de octubre 2026 (el año «0km» es el modelo 2026); si el modelo no está, guía CCA de diciembre 2026. La boleta real usa la valuación de AGIP, que todavía no salió: el resultado es una estimación. Seis boletas por año.
+</div></section>
+
+<script>
+{
+const T26=[[0,0,.016],[7460000,119350,.04],[17155000,507150,.045],[26850000,943500,.055],[36550000,1477000,.065],[50350000,2374000,.07],[73100000,3965000,.08]];
+const T27=[[0,0,.015],[7460000,111900,.02],[14100000,244700,.025],[18700000,359700,.03],[26100000,581700,.035],[32500000,805700,.04],[40000000,1105700,.045],[46000000,1375700,.05]];
+const MIN26=13300,MIN27=11600;
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const mill=n=>(n/1e6).toLocaleString('es-AR',{maximumFractionDigits:2});
+const num=s=>Number(String(s).replace(/[^\d]/g,''))||0;
+const tramo=(V,T)=>{let i=0;T.forEach((t,k)=>{if(V>t[0])i=k});return i};
+const anual=(V,T,min)=>{if(V<=0)return 0;const t=T[tramo(V,T)];return Math.max(min,t[1]+(V-t[0])*t[2])};
+let D={};
+const opts=(el,arr,sel)=>{el.innerHTML=arr.map(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;if(v===sel)o.selected=true;return o.outerHTML}).join('')};
+function fillModelo(sel){opts($('modelo'),Object.keys(D[$('marca').value]||{}),sel);fillVersion()}
+function fillVersion(sel){opts($('version'),Object.keys((D[$('marca').value]||{})[$('modelo').value]||{}),sel);fillAnio()}
+function fillAnio(sel){const v=((D[$('marca').value]||{})[$('modelo').value]||{})[$('version').value]||{};opts($('anio'),Object.keys(v).sort((a,b)=>(b==='0km')-(a==='0km')||b.localeCompare(a)),sel);setVal()}
+function setVal(){const v=(((D[$('marca').value]||{})[$('modelo').value]||{})[$('version').value]||{})[$('anio').value];$('val').value=v?v.toLocaleString('es-AR'):'';$('valsrc').textContent=($('version').value.endsWith('(guía CCA)')?'Guía CCA de usados, diciembre 2026: el DNRPA no tiene este modelo.':'Tabla de valuación del DNRPA, octubre 2026.')+' Si sabés la valuación de AGIP, escribila. Las pick-ups no están: pagan otra alícuota.';calc()}
+function calc(){
+  const V=num($('val').value),anio=$('anio').value,y=anio==='0km'?2026:Number(anio);
+  const act=num($('actual').value),elec=$('elec').checked;
+  let a26=anual(V,T26,MIN26)/6,a27=anual(V,T27,MIN27)/6,why='';
+  const exento27=y&&y<=2006, exento26=y&&y<=2001;
+  if(exento26)a26=0;
+  if(elec){a26=0;a27=0;why='Los eléctricos no pagan patente.'}
+  else if(exento27){a27=0;why='Con 20 años o más, deja de pagar en 2027.'}
+  else if(y===2007)why='Cumple 20 años: puede quedar exento. Confirmalo con AGIP.';
+  if(act&&!elec&&!exento27){a26=act;if(a27>act){a27=act;why='Tu boleta 2027 queda igual: la ley no deja que suba.'}}
+  $('p26').textContent=V||act?fmt(a26):'—';$('p27').textContent=V||act?fmt(a27):'—';
+  const d=a26?((a27-a26)/a26*100):0,ah=(a26-a27)*6;
+  $('delta').className='delta'+(Math.round(d)===0?' igual':'');
+  $('delta').textContent=!a26?'':Math.round(d)===0?'Pagás lo mismo':`Baja ${Math.abs(d).toFixed(0)}%: ${fmt(a26-a27)} menos por boleta`;
+  $('why').textContent=(why?why+' ':'')+(ah>0?`En el año son ${fmt(ah)} menos.`:'')+(V?` Valor usado: $${mill(V)} millones.`:'');
+  const i=tramo(V,T27),j=tramo(V,T26);
+  $('tramos').innerHTML=T27.map((t,k)=>{const h=T27[k+1]?mill(T27[k+1][0]):'más';const r=k===0?`hasta $${h} M`:(T27[k+1]?`$${mill(t[0])} a ${h} M`:`más de $${mill(t[0])} M`);return `<div class="tr${V&&k===i?' on':''}"><span>${k+1}</span><span class="r">${r}</span><span class="a">${(t[2]*100).toFixed(1).replace('.',',')}%</span></div>`}).join('');
+}
+function abl(){
+  const b=num($('ablnow').value),m=Number($('inf').value)/100||0,up=$('vf').value==='1',d=$('tit').checked?.945:1;
+  const f=1+m+(up?.01:0);const ene=b*f*d,dic=b*Math.pow(f,12)*d;
+  $('aEne').textContent=b?fmt(ene):'—';$('aDic').textContent=b?fmt(dic):'—';
+  $('awhy').textContent=b?(ene<b?`En enero pagás ${fmt(b-ene)} menos que en diciembre: el descuento le gana a un mes de inflación.`:`En enero pagás ${fmt(ene-b)} más que en diciembre.`):'';
+}
+['marca'].forEach(id=>$(id).addEventListener('change',()=>fillModelo()));
+$('modelo').addEventListener('change',()=>fillVersion());$('version').addEventListener('change',()=>fillAnio());$('anio').addEventListener('change',setVal);
+['val','actual'].forEach(id=>$(id).addEventListener('input',calc));$('elec').addEventListener('change',calc);
+['ablnow','inf'].forEach(id=>$(id).addEventListener('input',abl));['vf','tit'].forEach(id=>$(id).addEventListener('change',abl));
+abl();calc();
+fetch('autos.json').then(r=>r.json()).then(j=>{D=j;opts($('marca'),Object.keys(D),'FIAT');fillModelo('CRONOS');const vs=Object.keys(D.FIAT.CRONOS).find(v=>D.FIAT.CRONOS[v]['2020']);fillVersion(vs);fillAnio('2020')}).catch(()=>{$('valsrc').textContent='No cargó la lista de autos. Escribí el valor a mano.'});
+}
+</script>
+
+</body>
+</html>
