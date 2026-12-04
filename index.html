@@ -173,7 +173,7 @@ $('modelo').addEventListener('change',()=>fillVersion());$('version').addEventLi
 ['val','actual'].forEach(id=>$(id).addEventListener('input',calc));$('elec').addEventListener('change',calc);$('hib').addEventListener('change',calc);
 ['ablnow','inf'].forEach(id=>$(id).addEventListener('input',abl));['vf','tit'].forEach(id=>$(id).addEventListener('change',abl));
 abl();calc();
-fetch('autos.json').then(r=>r.json()).then(j=>{D=j;opts($('marca'),Object.keys(D),'FIAT');fillModelo('CRONOS');const vs=Object.keys(D.FIAT.CRONOS).find(v=>D.FIAT.CRONOS[v]['2020']);fillVersion(vs);fillAnio('2020')}).catch(()=>{$('valsrc').textContent='No cargó la lista de autos. Escribí el valor a mano.'});
+fetch('autos.json').then(r=>r.json()).then(j=>{D=j;const q=new URLSearchParams(location.search);const ma=q.get('marca')||'FIAT',mo=q.get('modelo')||'CRONOS';opts($('marca'),Object.keys(D),ma);fillModelo(mo);const M=(D[ma]||{})[mo]||{};const vs=q.get('version')&&M[q.get('version')]?q.get('version'):Object.keys(M).find(v=>M[v][q.get('anio')||'2020']);fillVersion(vs);fillAnio(q.get('anio')||'2020');if(q.get('hib'))$('hib').checked=true;calc()}).catch(()=>{$('valsrc').textContent='No cargó la lista de autos. Escribí el valor a mano.'});
 }
 </script>
 
